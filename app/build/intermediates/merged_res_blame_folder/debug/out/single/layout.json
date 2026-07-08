@@ -1,0 +1,22 @@
+[
+    {
+        "merged": "com.wakeupapp.routine.app-mergeDebugResources-35:/layout/dialog_settings.xml",
+        "source": "com.wakeupapp.routine.app-main-38:/layout/dialog_settings.xml"
+    },
+    {
+        "merged": "com.wakeupapp.routine.app-mergeDebugResources-35:/layout/dialog_edit_item.xml",
+        "source": "com.wakeupapp.routine.app-main-38:/layout/dialog_edit_item.xml"
+    },
+    {
+        "merged": "com.wakeupapp.routine.app-mergeDebugResources-35:/layout/dialog_add_item.xml",
+        "source": "com.wakeupapp.routine.app-main-38:/layout/dialog_add_item.xml"
+    },
+    {
+        "merged": "com.wakeupapp.routine.app-mergeDebugResources-35:/layout/activity_main.xml",
+        "source": "com.wakeupapp.routine.app-main-38:/layout/activity_main.xml"
+    },
+    {
+        "merged": "com.wakeupapp.routine.app-mergeDebugResources-35:/layout/item_routine.xml",
+        "source": "com.wakeupapp.routine.app-main-38:/layout/item_routine.xml"
+    }
+]

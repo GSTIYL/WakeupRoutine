@@ -1,0 +1,30 @@
+{
+  "project_info": {
+    "project_number": "324056418657",
+    "firebase_url": "https://routine-e6ae1-default-rtdb.asia-southeast1.firebasedatabase.app",
+    "project_id": "routine-e6ae1",
+    "storage_bucket": "routine-e6ae1.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:324056418657:android:ceb89a4590d223ab581d20",
+        "android_client_info": {
+          "package_name": "com.wakeupapp.routine"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBUlVVAtIooqPSvYKH3G7Cki1tOb30lhHE"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

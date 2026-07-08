@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:background="@color/card_charcoal"
+    android:padding="22dp">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="항목 수정"
+        android:textColor="@color/text_main"
+        android:textSize="18sp"
+        android:textStyle="bold"
+        android:layout_marginBottom="18dp" />
+
+    <EditText
+        android:id="@+id/etEditLabel"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="항목 이름"
+        android:textColor="@color/text_main"
+        android:textColorHint="@color/text_muted"
+        android:background="@drawable/bg_input"
+        android:padding="12dp"
+        android:layout_marginBottom="10dp" />
+
+    <TextView
+        android:id="@+id/tvEditOffsetHint"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="기준 시간"
+        android:textColor="@color/gold_end"
+        android:textSize="11sp"
+        android:textStyle="bold"
+        android:layout_marginBottom="6dp" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:layout_marginBottom="20dp">
+
+        <EditText
+            android:id="@+id/etEditHour"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:hint="시간"
+            android:inputType="number"
+            android:gravity="center"
+            android:textColor="@color/text_main"
+            android:textColorHint="@color/text_muted"
+            android:background="@drawable/bg_input"
+            android:padding="12dp"
+            android:layout_marginEnd="8dp" />
+
+        <EditText
+            android:id="@+id/etEditMin"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:hint="분"
+            android:inputType="number"
+            android:gravity="center"
+            android:textColor="@color/text_main"
+            android:textColorHint="@color/text_muted"
+            android:background="@drawable/bg_input"
+            android:padding="12dp" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:layout_marginBottom="20dp">
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="이 항목 진동"
+            android:textColor="@color/text_main"
+            android:textSize="14sp" />
+
+        <com.google.android.material.switchmaterial.SwitchMaterial
+            android:id="@+id/swEditVibrate"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal">
+
+        <Button
+            android:id="@+id/btnDeleteInEdit"
+            android:layout_width="0dp"
+            android:layout_height="52dp"
+            android:layout_weight="1"
+            android:text="삭제"
+            android:textColor="@color/text_muted"
+            android:background="@drawable/bg_card"
+            android:layout_marginEnd="8dp" />
+
+        <Button
+            android:id="@+id/btnSaveEdit"
+            android:layout_width="0dp"
+            android:layout_height="52dp"
+            android:layout_weight="1"
+            android:text="저장"
+            android:textStyle="bold"
+            android:textColor="@color/gold_text"
+            android:background="@drawable/bg_gradient_gold" />
+    </LinearLayout>
+
+</LinearLayout>

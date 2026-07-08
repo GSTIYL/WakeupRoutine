@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- 태양/달 원 -->
+    <path
+        android:fillColor="#F2C468"
+        android:pathData="M54,56 m-23,0 a23,23 0 1,1 46,0 a23,23 0 1,1 -46,0 Z" />
+
+    <!-- 지평선 아래로 태양 하단을 가림 -->
+    <path
+        android:fillColor="#120E22"
+        android:pathData="M0,66 L108,66 L108,108 L0,108 Z" />
+
+    <!-- 지평선 라인 -->
+    <path
+        android:fillColor="#F6D992"
+        android:pathData="M0,64 L108,64 L108,68 L0,68 Z" />
+
+    <!-- 하늘의 작은 별 포인트 -->
+    <path
+        android:fillColor="#8B7CF6"
+        android:pathData="M20,26 L22,31 L27,33 L22,35 L20,40 L18,35 L13,33 L18,31 Z" />
+
+    <path
+        android:fillColor="#8B7CF6"
+        android:pathData="M84,20 a2.6,2.6 0 1,1 -0.1,0 Z" />
+
+    <path
+        android:fillColor="#8B7CF6"
+        android:pathData="M92,38 a1.8,1.8 0 1,1 -0.1,0 Z" />
+</vector>

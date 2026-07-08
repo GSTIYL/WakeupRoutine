@@ -1,0 +1,196 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg_black"
+    android:orientation="vertical"
+    android:padding="20dp">
+
+    <!-- 헤더 + 설정 톱니바퀴 (고정) -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="top">
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="SLEEP · WAKE · ROUTINE"
+                android:textColor="@color/gold_end"
+                android:textStyle="bold"
+                android:textSize="11sp"
+                android:letterSpacing="0.14" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="기상 루틴"
+                android:textColor="@color/text_main"
+                android:textSize="24sp"
+                android:textStyle="bold"
+                android:layout_marginTop="2dp" />
+
+            <TextView
+                android:id="@+id/tvSubtitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="숙면 후, 정해진 흐름대로 하루를 시작하세요."
+                android:textColor="@color/text_muted"
+                android:textSize="12sp"
+                android:layout_marginTop="4dp" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/btnSettings"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:text="⚙"
+            android:textColor="@color/text_main"
+            android:textSize="16sp"
+            android:gravity="center"
+            android:background="@drawable/bg_gear" />
+    </LinearLayout>
+
+    <!-- 액션 영역: 높이 고정(112dp), idle/active 상태에 따라 내용만 전환되어 레이아웃이 흔들리지 않음 -->
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="112dp"
+        android:layout_marginTop="12dp">
+
+        <LinearLayout
+            android:id="@+id/idleActionGroup"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="top"
+            android:orientation="vertical">
+
+            <Button
+                android:id="@+id/btnSleep"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:text="😴  취침"
+                android:textStyle="bold"
+                android:textSize="15sp"
+                android:textColor="@color/text_main"
+                android:background="@drawable/bg_gradient_violet" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/activeActionGroup"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="top"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <LinearLayout
+                android:id="@+id/statusCard"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:background="@drawable/bg_card"
+                android:padding="14dp">
+
+                <TextView
+                    android:id="@+id/tvStatusLabel"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="다음 일정"
+                    android:textColor="@color/text_muted"
+                    android:textSize="11sp" />
+
+                <TextView
+                    android:id="@+id/tvStatusValue"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text=""
+                    android:textColor="@color/text_main"
+                    android:textSize="17sp"
+                    android:textStyle="bold"
+                    android:layout_marginTop="2dp" />
+            </LinearLayout>
+
+            <Button
+                android:id="@+id/btnReset"
+                android:layout_width="match_parent"
+                android:layout_height="40dp"
+                android:text="루틴 재설정"
+                android:textColor="@color/text_muted"
+                android:background="@drawable/bg_card"
+                android:layout_marginTop="8dp" />
+        </LinearLayout>
+    </FrameLayout>
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="루틴 항목"
+        android:textColor="@color/text_muted"
+        android:textStyle="bold"
+        android:textSize="12sp"
+        android:layout_marginTop="16dp"
+        android:layout_marginBottom="8dp" />
+
+    <!-- 유동 영역: 항목 목록(내부 스크롤) + 진행 눈금자(고정 높이) -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:orientation="horizontal">
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:layout_marginEnd="10dp">
+
+            <!-- 고정된 기상 항목 -->
+            <include
+                android:id="@+id/wakeRow"
+                layout="@layout/item_routine" />
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/itemsRecycler"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:layout_marginTop="8dp"
+                android:clipToPadding="false" />
+        </LinearLayout>
+
+        <!-- 루틴 진행 칸: 화면 높이는 고정, 눈금 간격이 총 시간에 맞춰 자동 조정됨 -->
+        <com.wakeupapp.routine.RoutineTrackView
+            android:id="@+id/routineTrack"
+            android:layout_width="92dp"
+            android:layout_height="match_parent" />
+    </LinearLayout>
+
+    <!-- 항목 추가 (고정) -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:background="@drawable/bg_card"
+        android:padding="14dp"
+        android:layout_marginTop="10dp">
+
+        <Button
+            android:id="@+id/btnShowAddForm"
+            android:layout_width="match_parent"
+            android:layout_height="42dp"
+            android:text="+ 루틴 항목 추가"
+            android:textStyle="bold"
+            android:textSize="13sp"
+            android:textColor="@color/gold_text"
+            android:background="@drawable/bg_gradient_gold" />
+    </LinearLayout>
+
+</LinearLayout>

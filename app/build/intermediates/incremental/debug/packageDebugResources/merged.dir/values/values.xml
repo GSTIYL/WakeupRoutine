@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="bg_black">#0A0A0D</color>
+    <color name="card_border">#28282F</color>
+    <color name="card_charcoal">#15151B</color>
+    <color name="card_charcoal_2">#1D1D25</color>
+    <color name="dawn">#D8A857</color>
+    <color name="gold_end">#C9973F</color>
+    <color name="gold_start">#F6D992</color>
+    <color name="gold_text">#241704</color>
+    <color name="line">@color/card_border</color>
+    <color name="moon">@color/violet_start</color>
+    <color name="navy_card">@color/card_charcoal</color>
+    <color name="navy_card2">@color/card_charcoal_2</color>
+    <color name="navy_deep">@color/bg_black</color>
+    <color name="text_main">#F3F2EE</color>
+    <color name="text_muted">#8C8B96</color>
+    <color name="violet_end">#4B3FA8</color>
+    <color name="violet_start">#8B7CF6</color>
+    <string name="app_name">기상 루틴</string>
+    <string name="firebase_database_url" translatable="false">https://routine-e6ae1-default-rtdb.asia-southeast1.firebasedatabase.app</string>
+    <string name="gcm_defaultSenderId" translatable="false">324056418657</string>
+    <string name="google_api_key" translatable="false">AIzaSyBUlVVAtIooqPSvYKH3G7Cki1tOb30lhHE</string>
+    <string name="google_app_id" translatable="false">1:324056418657:android:ceb89a4590d223ab581d20</string>
+    <string name="google_crash_reporting_api_key" translatable="false">AIzaSyBUlVVAtIooqPSvYKH3G7Cki1tOb30lhHE</string>
+    <string name="google_storage_bucket" translatable="false">routine-e6ae1.firebasestorage.app</string>
+    <string name="project_id" translatable="false">routine-e6ae1</string>
+    <style name="Theme.WakeupRoutine" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/gold_end</item>
+        <item name="colorPrimaryDark">@color/bg_black</item>
+        <item name="android:windowBackground">@color/bg_black</item>
+        <item name="colorAccent">@color/gold_end</item>
+        <item name="colorControlActivated">@color/gold_end</item>
+    </style>
+</resources>

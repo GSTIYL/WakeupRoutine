@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.WakeupRoutine" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/gold_end</item>
+        <item name="colorPrimaryDark">@color/bg_black</item>
+        <item name="android:windowBackground">@color/bg_black</item>
+        <item name="colorAccent">@color/gold_end</item>
+        <item name="colorControlActivated">@color/gold_end</item>
+    </style>
+</resources>

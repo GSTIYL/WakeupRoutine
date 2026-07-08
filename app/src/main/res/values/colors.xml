@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 베이스 (블랙 톤) -->
+    <color name="bg_black">#0A0A0D</color>
+    <color name="card_charcoal">#15151B</color>
+    <color name="card_charcoal_2">#1D1D25</color>
+    <color name="card_border">#28282F</color>
+
+    <!-- 텍스트 -->
+    <color name="text_main">#F3F2EE</color>
+    <color name="text_muted">#8C8B96</color>
+
+    <!-- 골드 그라데이션 (기상/시작 계열) -->
+    <color name="gold_start">#F6D992</color>
+    <color name="gold_end">#C9973F</color>
+    <color name="gold_text">#241704</color>
+
+    <!-- 바이올렛 그라데이션 (취침 계열) -->
+    <color name="violet_start">#8B7CF6</color>
+    <color name="violet_end">#4B3FA8</color>
+
+    <!-- 이전 코드 호환용 -->
+    <color name="navy_deep">@color/bg_black</color>
+    <color name="navy_card">@color/card_charcoal</color>
+    <color name="navy_card2">@color/card_charcoal_2</color>
+    <color name="dawn">#D8A857</color>
+    <color name="moon">@color/violet_start</color>
+    <color name="line">@color/card_border</color>
+</resources>

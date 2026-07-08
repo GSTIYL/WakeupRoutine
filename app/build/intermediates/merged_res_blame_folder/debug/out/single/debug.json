@@ -1,0 +1,58 @@
+[
+    {
+        "merged": "com.wakeupapp.routine.app-merged_res-36:/drawable_ic_launcher_foreground.xml.flat",
+        "source": "com.wakeupapp.routine.app-main-38:/drawable/ic_launcher_foreground.xml"
+    },
+    {
+        "merged": "com.wakeupapp.routine.app-merged_res-36:/drawable_bg_gear.xml.flat",
+        "source": "com.wakeupapp.routine.app-main-38:/drawable/bg_gear.xml"
+    },
+    {
+        "merged": "com.wakeupapp.routine.app-merged_res-36:/layout_item_routine.xml.flat",
+        "source": "com.wakeupapp.routine.app-main-38:/layout/item_routine.xml"
+    },
+    {
+        "merged": "com.wakeupapp.routine.app-merged_res-36:/layout_dialog_edit_item.xml.flat",
+        "source": "com.wakeupapp.routine.app-main-38:/layout/dialog_edit_item.xml"
+    },
+    {
+        "merged": "com.wakeupapp.routine.app-merged_res-36:/mipmap-anydpi-v26_ic_launcher_round.xml.flat",
+        "source": "com.wakeupapp.routine.app-main-38:/mipmap-anydpi-v26/ic_launcher_round.xml"
+    },
+    {
+        "merged": "com.wakeupapp.routine.app-merged_res-36:/drawable_bg_card.xml.flat",
+        "source": "com.wakeupapp.routine.app-main-38:/drawable/bg_card.xml"
+    },
+    {
+        "merged": "com.wakeupapp.routine.app-merged_res-36:/layout_dialog_add_item.xml.flat",
+        "source": "com.wakeupapp.routine.app-main-38:/layout/dialog_add_item.xml"
+    },
+    {
+        "merged": "com.wakeupapp.routine.app-merged_res-36:/drawable_bg_gradient_gold.xml.flat",
+        "source": "com.wakeupapp.routine.app-main-38:/drawable/bg_gradient_gold.xml"
+    },
+    {
+        "merged": "com.wakeupapp.routine.app-merged_res-36:/drawable_ic_launcher_background.xml.flat",
+        "source": "com.wakeupapp.routine.app-main-38:/drawable/ic_launcher_background.xml"
+    },
+    {
+        "merged": "com.wakeupapp.routine.app-merged_res-36:/drawable_bg_input.xml.flat",
+        "source": "com.wakeupapp.routine.app-main-38:/drawable/bg_input.xml"
+    },
+    {
+        "merged": "com.wakeupapp.routine.app-merged_res-36:/layout_activity_main.xml.flat",
+        "source": "com.wakeupapp.routine.app-main-38:/layout/activity_main.xml"
+    },
+    {
+        "merged": "com.wakeupapp.routine.app-merged_res-36:/mipmap-anydpi-v26_ic_launcher.xml.flat",
+        "source": "com.wakeupapp.routine.app-main-38:/mipmap-anydpi-v26/ic_launcher.xml"
+    },
+    {
+        "merged": "com.wakeupapp.routine.app-merged_res-36:/layout_dialog_settings.xml.flat",
+        "source": "com.wakeupapp.routine.app-main-38:/layout/dialog_settings.xml"
+    },
+    {
+        "merged": "com.wakeupapp.routine.app-merged_res-36:/drawable_bg_gradient_violet.xml.flat",
+        "source": "com.wakeupapp.routine.app-main-38:/drawable/bg_gradient_violet.xml"
+    }
+]
