@@ -9,7 +9,8 @@ data class RoutineState(
     val sessionActive: Boolean = false,
     val sessionStart: Long = 0L,
     val sleepPending: Boolean = false,
-    val sleepTarget: Long = 0L
+    val sleepTarget: Long = 0L,
+    val sleepStart: Long = 0L
 )
 
 object FirebaseRepo {
@@ -36,7 +37,8 @@ object FirebaseRepo {
                 val start = snapshot.getLong("sessionStart") ?: 0L
                 val sleepPending = snapshot.getBoolean("sleepPending") ?: false
                 val sleepTarget = snapshot.getLong("sleepTarget") ?: 0L
-                onChange(RoutineState(items, active, start, sleepPending, sleepTarget))
+                val sleepStart = snapshot.getLong("sleepStart") ?: 0L
+                onChange(RoutineState(items, active, start, sleepPending, sleepTarget, sleepStart))
             } else {
                 onChange(RoutineState())
             }
@@ -65,6 +67,7 @@ object FirebaseRepo {
             mapOf(
                 "sleepPending" to true,
                 "sleepTarget" to targetTs,
+                "sleepStart" to System.currentTimeMillis(),
                 "sessionActive" to false
             ),
             SetOptions.merge()
@@ -73,7 +76,7 @@ object FirebaseRepo {
 
     fun cancelSleep() {
         docRef.set(
-            mapOf("sleepPending" to false, "sleepTarget" to 0L),
+            mapOf("sleepPending" to false, "sleepTarget" to 0L, "sleepStart" to 0L),
             SetOptions.merge()
         )
     }
@@ -83,8 +86,7 @@ object FirebaseRepo {
             mapOf(
                 "sessionActive" to true,
                 "sessionStart" to startTs,
-                "sleepPending" to false,
-                "sleepTarget" to 0L
+                "sleepPending" to false
             ),
             SetOptions.merge()
         )
@@ -96,7 +98,8 @@ object FirebaseRepo {
                 "sessionActive" to false,
                 "sessionStart" to 0L,
                 "sleepPending" to false,
-                "sleepTarget" to 0L
+                "sleepTarget" to 0L,
+                "sleepStart" to 0L
             ),
             SetOptions.merge()
         )

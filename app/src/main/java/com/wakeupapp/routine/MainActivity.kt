@@ -389,15 +389,28 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
-    private fun updateRoutineTrack(now: Long) {
+    // 지금 화면에 보여줘야 할 '실제' 취침 구간 길이(분).
+    // 취침 중/세션 진행 중이면 실제로 예약했던 시간(sleepTarget-sleepStart)을 쓰고,
+    // 그 외(아직 아무것도 시작 안 함)에는 설정(⚙)의 기본 취침 시간을 사용.
+    private fun computeEffectiveSleepMin(): Int {
         val settings = SettingsRepo.get(this)
-        val sleepMin = settings.sleepHour * 60 + settings.sleepMin
+        val defaultMin = settings.sleepHour * 60 + settings.sleepMin
+        return when {
+            state.sleepPending && state.sleepStart > 0 ->
+                ((state.sleepTarget - state.sleepStart) / 60000L).toInt().coerceAtLeast(1)
+            state.sessionActive && state.sleepStart > 0 && state.sleepTarget > state.sleepStart ->
+                ((state.sleepTarget - state.sleepStart) / 60000L).toInt().coerceAtLeast(1)
+            else -> defaultMin
+        }
+    }
+
+    private fun updateRoutineTrack(now: Long) {
+        val sleepMin = computeEffectiveSleepMin()
 
         val elapsedMin: Float = when {
             state.sessionActive -> sleepMin + (now - state.sessionStart) / 60000f
             state.sleepPending -> {
-                val remainMin = (state.sleepTarget - now) / 60000f
-                (sleepMin - remainMin).coerceAtLeast(0f)
+                if (state.sleepStart > 0) ((now - state.sleepStart) / 60000f).coerceAtLeast(0f) else 0f
             }
             else -> 0f
         }
@@ -405,23 +418,23 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun onTrackSeek(tappedMin: Int) {
-        val settings = SettingsRepo.get(this)
-        val sleepMin = settings.sleepHour * 60 + settings.sleepMin
+        val sleepMin = computeEffectiveSleepMin()
 
         if (tappedMin <= sleepMin) {
             // 취침 구간에서 손을 뗌 → 그 시간만큼 후 기상 예약
             scheduleSleep(tappedMin)
         } else {
-            // 항목 구간에서 손을 뗌 → 해당 항목부터 루틴 시작
+            // 항목 구간에서 손을 뗌 → 그 정확한 지점(연속 위치)부터 루틴 시작
             val itemMin = tappedMin - sleepMin
-            var cum = 0
-            var target: RoutineItem? = null
-            for (item in state.items) {
-                cum += item.offsetMin
-                if (itemMin <= cum) { target = item; break }
+            if (!ensureExactAlarmPermission()) return
+            if (state.sleepPending) {
+                AlarmScheduler.cancelWakeAlarm(this)
             }
-            val item = target ?: state.items.lastOrNull()
-            if (item != null) startFromItem(item) else startWakeNow()
+            try {
+                val sessionStart = System.currentTimeMillis() - itemMin * 60_000L
+                FirebaseRepo.startSession(sessionStart)
+                Toast.makeText(this, "루틴을 시작합니다", Toast.LENGTH_SHORT).show()
+            } catch (e: Exception) { }
         }
     }
 
